@@ -18,9 +18,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Flutter (stable)
+      - name: Setup Flutter (pinned)
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.27.4'
           channel: 'stable'
           cache: true
 
@@ -31,20 +32,10 @@ jobs:
         run: flutter test
         continue-on-error: true
 
-      - name: Build Debug APK (ready to sideload)
-        run: flutter build apk --debug
-
-      - name: Build Release APK (optimized)
+      - name: Build Release APK
         run: flutter build apk --release
 
-      - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Rust-Ai-Assistant-Debug-APK
-          path: build/app/outputs/flutter-apk/app-debug.apk
-          retention-days: 30
-
-      - name: Upload Release APK Artifact
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
           name: Rust-Ai-Assistant-Release-APK
