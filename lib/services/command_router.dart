@@ -75,7 +75,7 @@ class CommandRouter {
     final isHindi = style != DetectedStyle.english;
 
     // 1. Persona Switch by voice
-    if (RegExp(r'\b(switch|change|activate|be)\b.*\b(kite|rio|rust)\b').hasMatch(lower)) {
+    if (RegExp(r'^(?:please\s+)?(?:switch to|change to|switch|activate|become|be)\s+(?:persona\s+)?(kite|rio|rust)\s*$').hasMatch(lower)) {
       if (lower.contains('kite')) {
         return CommandResult(
           handled: true,
@@ -370,7 +370,7 @@ class CommandRouter {
       final brief = await native.previewBriefing();
       return CommandResult(handled: true, reply: brief);
     }
-    if (RegExp(r'\b(weather|mausam|temperature|barish|rain)\b').hasMatch(lower)) {
+    if (RegExp(r'\b(weather|mausam|barish ho|is it raining|will it rain|how hot|how cold)\b').hasMatch(lower)) {
       return _handleWeather(persona, settings, isHindi);
     }
 
@@ -385,7 +385,7 @@ class CommandRouter {
         reply: isOn ? 'Flashlight turned on, $title.' : 'Flashlight turned off, $title.',
       );
     }
-    if (RegExp(r'\bvolume\b').hasMatch(lower)) {
+    if (RegExp(r'\b(?:volume (?:up|down|max|full|mute|low|high)|(?:increase|decrease|raise|lower|turn up|turn down|mute|unmute)(?: the| my)?(?: phone)? volume|set (?:the )?volume)\b').hasMatch(lower)) {
       String action = 'up';
       if (lower.contains('down') || lower.contains('lower')) action = 'down';
       else if (lower.contains('mute')) action = 'mute';
@@ -398,7 +398,7 @@ class CommandRouter {
       await native.setRingerMode(mode);
       return CommandResult(handled: true, reply: 'Phone ringer switched to $mode mode, $title.');
     }
-    if (RegExp(r'\b(phone status|battery|storage|am i online|charging)\b').hasMatch(lower)) {
+    if (RegExp(r'\b(phone status|battery (?:status|level|percentage|percent|left)|how much battery|(?:what.?s|check|show)(?: my)? (?:battery|storage)|storage (?:left|space)|am i online|is it charging|charging status)\b').hasMatch(lower)) {
       final st = await native.getDeviceStatus();
       final bat = st['batteryPct'] ?? '--';
       final chg = st['charging'] == true ? 'charging' : 'on battery';

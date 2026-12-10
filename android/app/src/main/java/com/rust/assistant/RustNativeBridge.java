@@ -778,7 +778,7 @@ public class RustNativeBridge implements MethodChannel.MethodCallHandler {
                     matchedName = label;
                 }
             }
-            if (best < 0.55) targetPkg = null;
+            if (best < 0.72) targetPkg = null;
         }
 
         if (targetPkg != null) {
@@ -1087,7 +1087,7 @@ public class RustNativeBridge implements MethodChannel.MethodCallHandler {
         } finally {
             if (c != null) c.close();
         }
-        return best >= 0.55 ? bestNum : null;
+        return best >= 0.72 ? bestNum : null;
     }
 
     /* ---------------- Voice Recorder (.m4a -> Music/Rust) ---------------- */

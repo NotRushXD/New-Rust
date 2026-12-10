@@ -27,10 +27,10 @@ class FuzzyMatcher {
       'rust', 'rus', 'rusht', 'rush', 'rast', 'russ', 'rusty', 'roost', 'rest', 'rasta', 'roast', 'trust', 'ras'
     ],
     PersonaId.rio: [
-      'rio', 'reo', 'riyo', 'lio', 'leo', 'ryo', 'ria', 'reyo', 'rioo'
+      'rio', 'reo', 'riyo', 'lio', 'ryo', 'reyo', 'rioo'
     ],
     PersonaId.kite: [
-      'kite', 'kait', 'kit', 'kyte', 'kate', 'kiet', 'kight', 'kaite', 'kaitie'
+      'kite', 'kait', 'kit', 'kyte', 'kiet', 'kight', 'kaite', 'kaitie'
     ],
   };
 
@@ -142,7 +142,7 @@ class FuzzyMatcher {
         }
       }
 
-      if ((hasGreeting && bestScore >= 0.60) || (i == 0 && bestScore >= 0.78)) {
+      if ((hasGreeting && bestScore >= 0.60) || (i == 0 && bestScore >= 0.88)) {
         final rest = words.sublist(i + 1).join(' ').trim();
         return FuzzyPersonaMatch(
           persona: bestPersona,
