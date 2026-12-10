@@ -369,25 +369,6 @@ class AssistantController extends ChangeNotifier {
       return;
     }
 
-    // 4. Special single-word contact shortcut (e.g., user says "Rush" -> fuzzy call check if 1-2 words & not a greeting)
-    if (effectiveInput.split(RegExp(r'\s+')).length == 1 && effectiveInput.length >= 3) {
-      final lower = effectiveInput.toLowerCase();
-      const nonNames = {'hello', 'hi', 'hey', 'thanks', 'thank', 'bye', 'okay', 'ok', 'good', 'morning', 'night'};
-      if (!nonNames.contains(lower)) {
-        final callTry = await native.callContact(effectiveInput);
-        if (callTry['ok'] == true) {
-          final who = callTry['name']?.toString() ?? effectiveInput;
-          final suffix = persona.id == PersonaId.rio ? 'friend' : persona.userTitle;
-          final reply = 'Calling $who now, $suffix.';
-          await _addMessage('assistant', reply);
-          coreState = CoreState.idle;
-          notifyListeners();
-          await speak(reply);
-          return;
-        }
-      }
-    }
-
     // 5. Fallback to On-Device Direct Gemini API
     final locked = settings.lockedSafetyEnabled && await native.isDeviceLocked();
     final memories = locked ? <String>[] : await db.getMemories();

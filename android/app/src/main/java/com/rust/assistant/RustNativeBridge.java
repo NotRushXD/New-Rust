@@ -661,7 +661,7 @@ public class RustNativeBridge implements MethodChannel.MethodCallHandler {
             if (c != null) c.close();
         }
 
-        if (bestName != null && bestNumber != null && bestScore >= 0.55) {
+        if (bestName != null && bestNumber != null && bestScore >= 0.72) {
             boolean ok = dialOrCallNumber(ctx, bestNumber);
             res.put("ok", ok);
             res.put("name", bestName);
